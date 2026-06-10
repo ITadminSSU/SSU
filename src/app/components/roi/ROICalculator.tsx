@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 interface ROIData {
     salary: number;
@@ -21,6 +23,7 @@ interface ROIResults {
 }
 
 export default function ROICalculator() {
+    const t = useTranslations("roi.calculator");
     const [roiData, setRoiData] = useState<ROIData>({
         salary: 75000,
         benefits: 35,
@@ -57,18 +60,14 @@ export default function ROICalculator() {
         calculateROI();
     }, [roiData]);
 
-    const scheduleCall = () => {
-        window.location.href = "/contact";
-    };
-
     return (
         <section className="roi-section">
             <div className="roi-container">
-                <h2 className="roi-heading">Calculate Your ROI</h2>
+                <h2 className="roi-heading">{t("heading")}</h2>
                 <div className="roi-bg-gray" style={{ padding: "40px", borderRadius: "8px", maxWidth: "768px", margin: "0 auto" }}>
                     <div className="roi-flex-col-lg roi-mb-3">
                         <div>
-                            <label className="roi-label">Current Estimator Annual Salary ($)</label>
+                            <label className="roi-label">{t("labels.salary")}</label>
                             <input
                                 type="number"
                                 value={roiData.salary}
@@ -82,7 +81,7 @@ export default function ROICalculator() {
                         </div>
 
                         <div>
-                            <label className="roi-label">Benefits & Taxes (%)</label>
+                            <label className="roi-label">{t("labels.benefits")}</label>
                             <input
                                 type="number"
                                 value={roiData.benefits}
@@ -97,7 +96,7 @@ export default function ROICalculator() {
                         </div>
 
                         <div>
-                            <label className="roi-label">Office Space & Equipment (Annual, $)</label>
+                            <label className="roi-label">{t("labels.overhead")}</label>
                             <input
                                 type="number"
                                 value={roiData.overhead}
@@ -111,7 +110,7 @@ export default function ROICalculator() {
                         </div>
 
                         <div>
-                            <label className="roi-label">Current Bids Per Month</label>
+                            <label className="roi-label">{t("labels.currentBids")}</label>
                             <input
                                 type="number"
                                 value={roiData.currentBids}
@@ -125,7 +124,7 @@ export default function ROICalculator() {
                         </div>
 
                         <div>
-                            <label className="roi-label">Average Project Value ($)</label>
+                            <label className="roi-label">{t("labels.projectValue")}</label>
                             <input
                                 type="number"
                                 value={roiData.projectValue}
@@ -139,7 +138,7 @@ export default function ROICalculator() {
                         </div>
 
                         <div>
-                            <label className="roi-label">Estimated Win Rate (%)</label>
+                            <label className="roi-label">{t("labels.winRate")}</label>
                             <input
                                 type="number"
                                 value={roiData.winRate}
@@ -157,13 +156,13 @@ export default function ROICalculator() {
                     {roiResults && (
                         <div className="roi-card-blue-border roi-mt-4">
                             <h3 className="roi-text-dark roi-mb-2" style={{ fontSize: "1.25rem", fontWeight: "700" }}>
-                                Your Custom ROI Analysis
+                                {t("results.title")}
                             </h3>
 
                             <div className="roi-flex-col">
                                 <div className="roi-result-row roi-border-bottom">
                                     <span className="roi-font-semibold" style={{ color: "#1f2937" }}>
-                                        Current Annual Cost (In-House):
+                                        {t("results.currentCost")}
                                     </span>
                                     <span className="roi-text-blue-alt roi-font-bold roi-text-lg">
                                         ${roiResults.currentCost.toLocaleString()}
@@ -172,7 +171,7 @@ export default function ROICalculator() {
 
                                 <div className="roi-result-row roi-border-bottom">
                                     <span className="roi-font-semibold" style={{ color: "#1f2937" }}>
-                                        SmartSourcing Annual Cost:
+                                        {t("results.smartCost")}
                                     </span>
                                     <span className="roi-text-blue-alt roi-font-bold roi-text-lg">
                                         ${roiResults.smartCost.toLocaleString()}
@@ -180,7 +179,7 @@ export default function ROICalculator() {
                                 </div>
 
                                 <div className="roi-highlight-box roi-result-row">
-                                    <span className="roi-highlight-text roi-font-semibold">Annual Savings:</span>
+                                    <span className="roi-highlight-text roi-font-semibold">{t("results.annualSavings")}</span>
                                     <span className="roi-highlight-text roi-font-bold roi-text-lg">
                                         ${Math.round(roiResults.savings).toLocaleString()}
                                     </span>
@@ -188,7 +187,7 @@ export default function ROICalculator() {
 
                                 <div className="roi-result-row roi-border-bottom">
                                     <span className="roi-font-semibold" style={{ color: "#1f2937" }}>
-                                        New Monthly Bid Capacity (est.):
+                                        {t("results.newBidCapacity")}
                                     </span>
                                     <span className="roi-text-blue-alt roi-font-bold roi-text-lg">
                                         {roiResults.newBids}+
@@ -197,7 +196,7 @@ export default function ROICalculator() {
 
                                 <div className="roi-result-row roi-border-bottom">
                                     <span className="roi-font-semibold" style={{ color: "#1f2937" }}>
-                                        Additional Revenue (Year 1):
+                                        {t("results.additionalRevenue")}
                                     </span>
                                     <span className="roi-text-blue-alt roi-font-bold roi-text-lg">
                                         ${Math.round(roiResults.additionalRevenue).toLocaleString()}
@@ -205,19 +204,16 @@ export default function ROICalculator() {
                                 </div>
 
                                 <div className="roi-highlight-box roi-result-row">
-                                    <span className="roi-highlight-text roi-font-semibold">ROI Payback Period:</span>
+                                    <span className="roi-highlight-text roi-font-semibold">{t("results.paybackPeriod")}</span>
                                     <span className="roi-highlight-text roi-font-bold roi-text-lg">
-                                        {roiResults.paybackDays} days
+                                        {t("results.days", { count: roiResults.paybackDays })}
                                     </span>
                                 </div>
                             </div>
 
-                            <button
-                                onClick={scheduleCall}
-                                className="roi-btn-primary roi-mt-2"
-                            >
-                                Schedule Consultation to Discuss
-                            </button>
+                            <Link href="/contact" className="roi-btn-primary roi-mt-2 inline-block text-center">
+                                {t("results.scheduleCta")}
+                            </Link>
                         </div>
                     )}
                 </div>
